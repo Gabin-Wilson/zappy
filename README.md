@@ -36,7 +36,6 @@ Le projet est composé de trois exécutables indépendants qui communiquent via 
 - [Démarrage rapide](#démarrage-rapide)
 - [Utilisation détaillée](#utilisation-détaillée)
 - [Règles du jeu](#règles-du-jeu)
-- [Tests](#tests)
 - [Structure du dépôt](#structure-du-dépôt)
 - [Documentation complémentaire](#documentation-complémentaire)
 - [Dépannage](#dépannage)
@@ -53,7 +52,6 @@ Le projet cible **Linux** (testé sous Linux / WSL2).
 | **Serveur** | Aucune dépendance externe (STL + POSIX) |
 | **GUI** | [SFML](https://www.sfml-project.org/) 2.x (`libsfml-dev`) |
 | **IA** | `python3` ≥ 3.8 (bibliothèque standard uniquement) |
-| **Tests (optionnel)** | `python3-venv`, `pytest` |
 
 ### Installation des dépendances (Debian / Ubuntu)
 
@@ -63,8 +61,7 @@ sudo apt install build-essential libsfml-dev python3 python3-venv
 ```
 
 > ℹ️ L'IA n'utilise **que la bibliothèque standard** de Python : aucun `pip
-> install` n'est nécessaire pour la jouer. `pytest` n'est requis que pour la
-> suite de tests du serveur.
+> install` n'est nécessaire pour la jouer.
 
 ---
 
@@ -72,12 +69,12 @@ sudo apt install build-essential libsfml-dev python3 python3-venv
 
 ```sh
 # via SSH
-git clone git@github.com:EpitechPGE2-2025/G-YEP-400-LIL-4-1-zappy-7.git
+git clone git@github.com:Gabin-Wilson/zappy.git
 
 # ou via HTTPS
-git clone https://github.com/EpitechPGE2-2025/G-YEP-400-LIL-4-1-zappy-7.git
+git clone https://github.com/Gabin-Wilson/zappy.git
 
-cd G-YEP-400-LIL-4-1-zappy-7
+cd zappy
 ```
 
 ---
@@ -324,25 +321,6 @@ au-delà, les commandes supplémentaires sont ignorées.
 
 ---
 
-## Tests
-
-Une suite de tests `pytest` valide le comportement du serveur.
-
-```sh
-# Crée un environnement virtuel et installe pytest
-python3 -m venv .venv
-. .venv/bin/activate
-pip install -r requirements-dev.txt
-
-# Lance les tests
-pytest zappy_server_tests
-```
-
-> ℹ️ Pour éviter les erreurs de connexion liées à l'épuisement des slots,
-> lancez le serveur de test avec un `-c` confortable (par ex. `-c 64`).
-
----
-
 ## Structure du dépôt
 
 ```
@@ -350,22 +328,20 @@ pytest zappy_server_tests
 ├── Makefile              # build global (server + gui + ai)
 ├── README.md             # ce fichier
 ├── server/               # serveur de jeu (C++20)
-│   ├── src/              # code source (args, time, game, server, protocol, commands)
-│   └── docs/SERVER.md    # documentation technique détaillée du serveur
+│   └── src/              # code source (args, time, game, server, protocol, commands)
 ├── gui/                  # interface graphique (C++17 / SFML)
 │   ├── src/              # app, network, parser, renderer, world
 │   └── assets/           # police, ressources visuelles
 ├── ai/                   # robot autonome (Python 3)
 │   └── src/              # main, bot, network, state, strategy, pathfinding
-├── docs/                 # documents de conception (AI_PLAN.md, SERVER_DOC.md)
-└── zappy_server_tests/   # suite de tests pytest du serveur
+└── docs/                 # documentation : serveur, GUI, IA
 ```
 
 ---
 
 ## Documentation complémentaire
 
-- [`server/docs/SERVER.md`](server/docs/SERVER.md) — documentation technique
+- [`docs/SERVER_documentation.md`](docs/SERVER_documentation.md) — documentation technique
   exhaustive du serveur (architecture, boucle d'événements, protocoles AI/GUI,
   commandes, règles internes).
 - [`docs/`](docs/) — notes de conception (plan de l'IA, doc serveur).
@@ -379,7 +355,4 @@ pytest zappy_server_tests
 | `bind failed on port ...` | Le port est déjà utilisé : changez `-p` ou attendez quelques secondes. |
 | La GUI ne compile pas (`-lsfml-*`) | Installez SFML : `sudo apt install libsfml-dev`. |
 | L'IA refuse de se connecter | L'équipe est inconnue, ou tous les slots sont pris (`-c`). Vérifiez `-n` et le nombre d'IA lancées. |
-| `ConnectionError` dans les tests | Lancez le serveur de test avec un `-c` plus élevé (ex. `-c 64`). |
 | Le jeu va trop vite / trop lentement | Ajustez `-f` (plus grand = plus rapide). |
-</content>
-</invoke>
